@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Run footage-finder from the project venv without installing it.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PY="${FF_PYTHON:-$ROOT/.venv/bin/python}"
+PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}" exec "$PY" -m footage_finder.cli "$@"

@@ -1,0 +1,34 @@
+# 30 search queries over the synthetic sample. `need` lists the tags (from samples/library.yaml)
+# a shot must all carry to count as relevant, so labels come from what is drawn in the shot,
+# not from the captions a model wrote. Phrasing mixes the tag words with synonyms on purpose.
+queries:
+  - { q: 'close-up, night, dialogue', need: [close-up, night, dialogue] }
+  - { q: 'beach at sunset', need: [beach, sunset] }
+  - { q: 'kitchen scenes', need: [kitchen] }
+  - { q: 'someone walking on the beach', need: [beach, walking] }
+  - { q: 'rain in the city', need: [rain] }
+  - { q: 'snowy cabin', need: [cabin, snow] }
+  - { q: 'theatre stage with a spotlight', need: [stage] }
+  - { q: 'clapperboard for scene 12', need: [slate, scene 12] }
+  - { q: 'driving a car at night', need: [car, night] }
+  - { q: 'wide shot of an office desk', need: [office, wide] }
+  - { q: 'job interview', need: [interview] }
+  - { q: 'campfire in the woods', need: [campfire] }
+  - { q: 'golden hour', need: [golden hour] }
+  - { q: 'city skyline at night', need: [skyline, night] }
+  - { q: 'argument about money', need: [argument] }
+  - { q: 'the line about the tide', need: [tide] }
+  - { q: 'giving directions in the car', need: [directions] }
+  - { q: 'dialogue in winter', need: [winter, dialogue] }
+  - { q: 'coffee at breakfast', need: [breakfast] }
+  - { q: 'establishing shots', need: [establishing] }
+  - { q: 'market street', need: [market] }
+  - { q: 'phone call about a contract', need: [contract] }
+  - { q: 'stars at night', need: [stars] }
+  - { q: 'romantic line on a rooftop', need: [romance] }
+  - { q: 'end title card', need: [end] }
+  - { q: 'wide exterior at night', need: [night, exterior, wide] }
+  - { q: 'close-up in the office', need: [office, close-up] }
+  - { q: 'missed the bus', need: [bus] }
+  - { q: 'seaside', need: [sea] }
+  - { q: 'woods at night', need: [forest, night] }

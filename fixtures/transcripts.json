@@ -1,0 +1,123 @@
+{
+  "beach_morning": [
+    {
+      "end": 8.0,
+      "start": 6.0,
+      "text": "The tide calms in at 6."
+    }
+  ],
+  "beach_sunset": [],
+  "car_night_drive": [
+    {
+      "end": 5.09,
+      "start": 3.09,
+      "text": "Turn left at the old bridge."
+    }
+  ],
+  "car_road_trip": [
+    {
+      "end": 4.99,
+      "start": 2.99,
+      "text": "Are we there yet?"
+    }
+  ],
+  "forest_campfire": [
+    {
+      "end": 4.99,
+      "start": 2.99,
+      "text": "Did you hear something out there?"
+    }
+  ],
+  "forest_walk": [],
+  "kitchen_argument": [
+    {
+      "end": 7.99,
+      "start": 2.99,
+      "text": "You never told me about the money, because you would have left."
+    }
+  ],
+  "kitchen_breakfast": [
+    {
+      "end": 5.06,
+      "start": 3.06,
+      "text": "Pass the coffee, please."
+    }
+  ],
+  "market_day": [
+    {
+      "end": 8.06,
+      "start": 6.06,
+      "text": "3 apples for a pound"
+    }
+  ],
+  "night_street_chase": [
+    {
+      "end": 10.0,
+      "start": 6.0,
+      "text": "Run, they are right behind us."
+    }
+  ],
+  "office_interview": [
+    {
+      "end": 6.09,
+      "start": 3.09,
+      "text": "Tell me why you want this job."
+    },
+    {
+      "end": 10.09,
+      "start": 6.09,
+      "text": "I have wanted to act since I was 10."
+    }
+  ],
+  "office_phone_call": [
+    {
+      "end": 3.02,
+      "start": 0.02,
+      "text": "No, I said the contractor signed."
+    }
+  ],
+  "rain_bus_stop": [
+    {
+      "end": 5.02,
+      "start": 3.02,
+      "text": "The last bus left an hour ago"
+    }
+  ],
+  "rooftop_midnight": [
+    {
+      "end": 5.02,
+      "start": 3.02,
+      "text": "Meet me on the roof at midnight."
+    }
+  ],
+  "slate_takes": [],
+  "snow_cabin": [
+    {
+      "end": 9.0,
+      "start": 6.0,
+      "text": "We will not survive another winter here."
+    }
+  ],
+  "snow_night_stars": [
+    {
+      "end": 5.02,
+      "start": 3.02,
+      "text": "Look at the stars tonight."
+    }
+  ],
+  "stage_bow": [],
+  "stage_monologue": [
+    {
+      "end": 5.99,
+      "start": 2.99,
+      "text": "All the world waits for one more act."
+    }
+  ],
+  "sunset_rooftop": [
+    {
+      "end": 5.02,
+      "start": 3.02,
+      "text": "I think I am in love with this city."
+    }
+  ]
+}

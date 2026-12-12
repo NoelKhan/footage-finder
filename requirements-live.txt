@@ -1,0 +1,2 @@
+# live transcription; captions and embeddings come from a local Ollama
+faster-whisper>=1.1

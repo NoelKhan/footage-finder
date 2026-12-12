@@ -1,0 +1,277 @@
+# Synthetic sample library: 20 clips, drawn with OpenCV and muxed by ffmpeg.
+# Nothing here is real footage and no real person appears. `ff sample OUT` renders it.
+#
+# Each shot:
+#   scene  kitchen | beach | street | office | forest | car | cabin | stage | rooftop | slate
+#   tod    day | night | sunset           (time of day; default day)
+#   size   wide | closeup                 (closeup = a drawn face over the blurred set)
+#   card   burnt-in text card (optional)
+#   line   dialogue spoken by macOS `say` (optional; tones stand in where `say` is missing)
+#   voice  say voice for the line
+#   extra  rain | snow | fire | figure    (optional overlays)
+#   tags   what a human labeller sees in the shot; the eval queries are written from these
+clips:
+  - name: kitchen_argument
+    shots:
+      - {
+          scene: kitchen,
+          tod: night,
+          size: wide,
+          card: 'INT. KITCHEN - NIGHT',
+          tags: [kitchen, night, interior, wide, establishing],
+        }
+      - {
+          scene: kitchen,
+          tod: night,
+          size: closeup,
+          line: 'You never told me about the money.',
+          voice: Daniel,
+          tags: [kitchen, night, close-up, dialogue, argument, money],
+        }
+      - {
+          scene: kitchen,
+          tod: night,
+          size: closeup,
+          face: 1,
+          line: 'Because you would have left.',
+          voice: Fred,
+          tags: [kitchen, night, close-up, dialogue, argument],
+        }
+  - name: beach_morning
+    shots:
+      - { scene: beach, size: wide, card: 'EXT. BEACH - DAY', tags: [beach, day, exterior, wide, sea, establishing] }
+      - { scene: beach, size: wide, extra: figure, tags: [beach, day, exterior, wide, sea, person, walking] }
+      - {
+          scene: beach,
+          size: closeup,
+          line: 'The tide comes in at six.',
+          voice: Fred,
+          tags: [beach, day, close-up, dialogue, sea, tide],
+        }
+  - name: night_street_chase
+    shots:
+      - { scene: street, tod: night, size: wide, tags: [street, city, night, exterior, wide] }
+      - { scene: street, tod: night, size: wide, extra: rain, tags: [street, city, night, exterior, wide, rain] }
+      - {
+          scene: street,
+          tod: night,
+          size: closeup,
+          line: 'Run, they are right behind us!',
+          voice: Daniel,
+          tags: [street, night, close-up, dialogue, chase, action],
+        }
+  - name: office_interview
+    shots:
+      - {
+          scene: office,
+          size: wide,
+          card: 'INT. OFFICE - DAY',
+          tags: [office, day, interior, wide, desk, establishing],
+        }
+      - {
+          scene: office,
+          size: closeup,
+          line: 'Tell me why you want this job.',
+          voice: Fred,
+          tags: [office, day, close-up, dialogue, interview, job],
+        }
+      - {
+          scene: office,
+          size: closeup,
+          face: 2,
+          line: 'I have wanted to act since I was ten.',
+          voice: Daniel,
+          tags: [office, day, close-up, dialogue, interview, acting],
+        }
+  - name: forest_walk
+    shots:
+      - { scene: forest, size: wide, tags: [forest, trees, day, exterior, wide, nature] }
+      - {
+          scene: forest,
+          size: wide,
+          extra: figure,
+          tags: [forest, trees, day, exterior, wide, person, walking, nature],
+        }
+  - name: car_night_drive
+    shots:
+      - { scene: car, tod: night, size: wide, tags: [car, night, interior, driving, steering wheel] }
+      - {
+          scene: car,
+          tod: night,
+          size: closeup,
+          line: 'Turn left at the old bridge.',
+          voice: Fred,
+          tags: [car, night, close-up, dialogue, driving, directions],
+        }
+      - { scene: street, tod: night, size: wide, tags: [street, city, night, exterior, wide] }
+  - name: snow_cabin
+    shots:
+      - {
+          scene: cabin,
+          size: wide,
+          extra: snow,
+          card: 'EXT. CABIN - WINTER',
+          tags: [cabin, snow, winter, day, exterior, wide, establishing],
+        }
+      - { scene: cabin, size: wide, extra: figure, tags: [cabin, snow, winter, day, exterior, wide, person] }
+      - {
+          scene: cabin,
+          size: closeup,
+          line: 'We will not survive another winter here.',
+          voice: Daniel,
+          tags: [snow, winter, close-up, dialogue, cold],
+        }
+  - name: stage_monologue
+    shots:
+      - { scene: stage, tod: night, size: wide, tags: [stage, theatre, spotlight, curtains, interior, wide] }
+      - {
+          scene: stage,
+          tod: night,
+          size: closeup,
+          line: 'All the world waits for one more act.',
+          voice: Fred,
+          tags: [stage, theatre, spotlight, close-up, dialogue, monologue],
+        }
+  - name: sunset_rooftop
+    shots:
+      - { scene: rooftop, tod: sunset, size: wide, tags: [rooftop, city, skyline, sunset, exterior, wide, golden hour] }
+      - {
+          scene: rooftop,
+          tod: sunset,
+          size: closeup,
+          line: 'I think I am in love with this city.',
+          voice: Daniel,
+          tags: [rooftop, sunset, close-up, dialogue, romance, city, golden hour],
+        }
+  - name: slate_takes
+    shots:
+      - { scene: slate, card: 'SCENE 12 TAKE 3', tags: [slate, clapperboard, scene 12, take 3] }
+      - { scene: office, size: wide, tags: [office, day, interior, wide, desk] }
+      - { scene: slate, card: 'SCENE 12 TAKE 4', tags: [slate, clapperboard, scene 12, take 4] }
+  - name: rain_bus_stop
+    shots:
+      - { scene: street, size: wide, extra: rain, tags: [street, city, day, exterior, wide, rain] }
+      - {
+          scene: street,
+          size: closeup,
+          extra: rain,
+          line: 'The last bus left an hour ago.',
+          voice: Fred,
+          tags: [street, day, rain, close-up, dialogue, bus],
+        }
+  - name: kitchen_breakfast
+    shots:
+      - {
+          scene: kitchen,
+          size: wide,
+          card: 'INT. KITCHEN - MORNING',
+          tags: [kitchen, day, morning, interior, wide, establishing],
+        }
+      - {
+          scene: kitchen,
+          size: closeup,
+          face: 2,
+          line: 'Pass the coffee, please.',
+          voice: Daniel,
+          tags: [kitchen, day, morning, close-up, dialogue, coffee, breakfast],
+        }
+  - name: forest_campfire
+    shots:
+      - {
+          scene: forest,
+          tod: night,
+          size: wide,
+          extra: fire,
+          tags: [forest, trees, night, exterior, wide, campfire, fire],
+        }
+      - {
+          scene: forest,
+          tod: night,
+          size: closeup,
+          extra: fire,
+          line: 'Did you hear something out there?',
+          voice: Fred,
+          tags: [forest, night, campfire, close-up, dialogue, fear],
+        }
+  - name: beach_sunset
+    shots:
+      - { scene: beach, tod: sunset, size: wide, tags: [beach, sea, sunset, exterior, wide, golden hour] }
+      - {
+          scene: beach,
+          tod: sunset,
+          size: wide,
+          extra: figure,
+          tags: [beach, sea, sunset, exterior, wide, person, walking, golden hour],
+        }
+  - name: office_phone_call
+    shots:
+      - {
+          scene: office,
+          size: closeup,
+          line: 'No, I said the contract is signed.',
+          voice: Daniel,
+          tags: [office, day, close-up, dialogue, phone, business, contract],
+        }
+      - { scene: office, size: wide, extra: figure, tags: [office, day, interior, wide, desk, person] }
+  - name: car_road_trip
+    shots:
+      - { scene: car, size: wide, tags: [car, day, interior, driving, steering wheel] }
+      - {
+          scene: car,
+          size: closeup,
+          face: 1,
+          line: 'Are we there yet?',
+          voice: Fred,
+          tags: [car, day, close-up, dialogue, driving, road trip],
+        }
+      - { scene: forest, size: wide, tags: [forest, trees, day, exterior, wide, nature] }
+  - name: snow_night_stars
+    shots:
+      - { scene: cabin, tod: night, size: wide, extra: snow, tags: [cabin, snow, winter, night, exterior, wide, stars] }
+      - {
+          scene: cabin,
+          tod: night,
+          size: closeup,
+          line: 'Look at the stars tonight.',
+          voice: Daniel,
+          tags: [snow, winter, night, close-up, dialogue, stars],
+        }
+  - name: stage_bow
+    shots:
+      - {
+          scene: stage,
+          tod: night,
+          size: wide,
+          extra: figure,
+          tags: [stage, theatre, spotlight, curtains, interior, wide, person, bow],
+        }
+      - { scene: slate, card: 'THE END', tags: [title card, end, text] }
+  - name: market_day
+    shots:
+      - {
+          scene: street,
+          size: wide,
+          card: 'EXT. MARKET - DAY',
+          tags: [street, market, city, day, exterior, wide, establishing],
+        }
+      - { scene: street, size: wide, extra: figure, tags: [street, market, city, day, exterior, wide, person, walking] }
+      - {
+          scene: street,
+          size: closeup,
+          face: 1,
+          line: 'Three apples for a pound.',
+          voice: Fred,
+          tags: [street, market, day, close-up, dialogue, apples, shopping],
+        }
+  - name: rooftop_midnight
+    shots:
+      - { scene: rooftop, tod: night, size: wide, tags: [rooftop, city, skyline, night, exterior, wide] }
+      - {
+          scene: rooftop,
+          tod: night,
+          size: closeup,
+          face: 2,
+          line: 'Meet me on the roof at midnight.',
+          voice: Daniel,
+          tags: [rooftop, city, night, close-up, dialogue, meeting],
+        }
