@@ -151,8 +151,11 @@ bash ci/run.sh          # + live stage, skipped cleanly without Ollama models or
 bin/ff fixtures --store .data/live   # re-record fixtures from a live index of the sample
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [ROADMAP.md](ROADMAP.md).
+## Contributing
+
+Issues and pull requests are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[code of conduct](CODE_OF_CONDUCT.md). [ROADMAP.md](ROADMAP.md) lists what is planned next.
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
