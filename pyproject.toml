@@ -1,0 +1,29 @@
+[project]
+name = "footage-finder"
+version = "0.1.0"
+description = "Search a footage drive by what is in the shot and what is said: local shot detection, Whisper transcripts, keyframe captions, hybrid BM25 + embedding search and FCPXML export."
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = [
+  "numpy>=1.26",
+  "opencv-python-headless>=4.8,<5",
+  "pyyaml>=6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyflakes>=3"]
+live = ["faster-whisper>=1.1"]
+
+[project.scripts]
+ff = "footage_finder.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
