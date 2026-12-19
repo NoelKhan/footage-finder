@@ -20,10 +20,12 @@
 2. A better caption model (e.g. qwen2.5vl) and a prompt that names shot size and time of day.
 3. sqlite-vec instead of brute-force numpy once an index passes a few hundred thousand shots.
 4. Drop-frame timecode (29.97 / 59.94 DF) in display and FCPXML.
-5. Proxy rendering for camera-raw formats ffmpeg cannot decode (BRAW, R3D).
+5. Proxy rendering for camera-raw formats ffmpeg cannot decode (BRAW, R3D). Moved to card-drop v2,
+   so proxies are built once, at offload, for every tool downstream.
 
 ## Later
 
 - Opt-in face clustering, for your own face only ("every take where I'm in frame").
-- Watch mode: index new cards as they are copied to the drive.
+- Watch mode: index new cards as they are copied to the drive. Moved to card-drop v2: card-drop
+  watches for cards and will call `ff index` after each verified offload.
 - A small local web UI over `ff search` with picks collected by clicking.
