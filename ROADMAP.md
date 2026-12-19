@@ -19,7 +19,9 @@
    captions never say so.
 2. A better caption model (e.g. qwen2.5vl) and a prompt that names shot size and time of day.
 3. sqlite-vec instead of brute-force numpy once an index passes a few hundred thousand shots.
-4. Drop-frame timecode (29.97 / 59.94 DF) in display and FCPXML.
+4. Drop-frame timecode (29.97 / 59.94 DF) in display and FCPXML. The timecode module now parses
+   and formats DF (shared with tcbridge, which vendors a byte-identical copy); the HTML grid and
+   the FCPXML writer still label and write non-drop.
 5. Proxy rendering for camera-raw formats ffmpeg cannot decode (BRAW, R3D).
 
 ## Later

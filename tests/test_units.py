@@ -12,7 +12,16 @@ from footage_finder import evaluate, fcpxml, media
 from footage_finder.indexer import IndexConfig, Indexer, assign_transcript
 from footage_finder.search import Searcher, fts_query, fuse
 from footage_finder.store import Store, shot_text
-from footage_finder.timecode import format_timecode, nominal, parse_point, parse_timecode, rational, to_frames
+from footage_finder.timecode import (
+    format_timecode,
+    nominal,
+    parse_point,
+    parse_rate,
+    parse_timecode,
+    rational,
+    supports_drop_frame,
+    to_frames,
+)
 
 PROJECT = Path(__file__).resolve().parents[1]
 NTSC = Fraction(24000, 1001)
@@ -37,6 +46,49 @@ def test_parse_and_format_round_trip():
 def test_parse_timecode_rejects(bad):
     with pytest.raises(ValueError):
         parse_timecode(bad, 24)
+
+
+DF30 = Fraction(30000, 1001)
+DF60 = Fraction(60000, 1001)
+
+
+def test_drop_frame_labels():
+    # 29.97 DF: labels ;00 and ;01 vanish each minute except every tenth.
+    assert format_timecode(1799, DF30, drop=True) == "00:00:59;29"
+    assert format_timecode(1800, DF30, drop=True) == "00:01:00;02"
+    assert format_timecode(17982, DF30, drop=True) == "00:10:00;00"
+    assert format_timecode(107892, DF30, drop=True) == "01:00:00;00"
+    assert parse_timecode("01:00:00;00", DF30) == 107892  # ';' means drop-frame
+    assert parse_timecode("01:00:00:00", DF30) == 108000  # ':' means non-drop
+    # 59.94 DF drops 4 labels a minute.
+    assert format_timecode(3600, DF60, drop=True) == "00:01:00;04"
+    assert parse_timecode("01:00:00;00", DF60) == 215784
+
+
+def test_drop_frame_rejects_dropped_labels_and_wrong_rates():
+    with pytest.raises(ValueError, match="dropped label"):
+        parse_timecode("00:01:00;01", DF30)
+    with pytest.raises(ValueError, match="dropped label"):
+        parse_timecode("00:02:00;03", DF60)
+    with pytest.raises(ValueError, match="29.97 or 59.94"):
+        format_timecode(10, 25, drop=True)
+    assert parse_timecode("00:00:01;12", NTSC) == 36  # ';' at 23.976 is just a separator
+
+
+@pytest.mark.parametrize("rate", [DF30, DF60])
+def test_drop_frame_round_trip_every_frame_of_eleven_minutes(rate):
+    for frames in range(0, int(rate * 660) + 10):
+        assert parse_timecode(format_timecode(frames, rate, drop=True), rate) == frames
+
+
+def test_parse_rate_names():
+    assert parse_rate("23.976") == NTSC
+    assert parse_rate("29.97") == DF30
+    assert parse_rate("59.94") == DF60
+    assert parse_rate("25") == 25
+    assert parse_rate(29.97) == DF30
+    assert parse_rate("24000/1001") == NTSC
+    assert supports_drop_frame(29.97) and not supports_drop_frame(NTSC) and not supports_drop_frame(30)
 
 
 def test_parse_point_forms():
